@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Para Luhana 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(135deg, #1e1e2f, #3a2a4d);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      text-align: center;
+    }
+
+    .card {
+      background: rgba(0,0,0,0.4);
+      padding: 30px;
+      border-radius: 15px;
+      max-width: 420px;
+      animation: fade 0.8s ease;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #b983ff;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #a06cff;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="content">
+  <h1>🎆 Feliz Año Nuevo, Luhana 🎆</h1>
+  <p>Quería empezar este año de una forma especial…</p>
+  <button onclick="next()">Seguir leyendo</button>
+</div>
+
+<script>
+  let step = 0;
+  const content = document.getElementById("content");
+
+  function next() {
+    step++;
+
+    if (step === 1) {
+      content.innerHTML = `
+        <h2>Nuestra historia</h2>
+        <p>
+          Desde que empezamos a hablar el <b>12 de octubre</b>,
+          algo fue creciendo sin que me diera cuenta.
+          Hoy sos una persona muy importante para mí.
+        </p>
+        <button onclick="next()">Continuar</button>
+      `;
+    }
+
+    if (step === 2) {
+      content.innerHTML = `
+        <h2>Sinceridad</h2>
+        <p>
+          Sé que esta no es la forma ideal de decir algo así.
+          Me gustaría estar frente a vos y decírtelo mirándote a los ojos.
+          Pero no quiero esperar más para decir lo que siento.
+        </p>
+        <button onclick="next()">Seguir</button>
+      `;
+    }
+
+    if (step === 3) {
+      content.innerHTML = `
+        <h2>Entonces…</h2>
+        <p>
+          Quiero que este <b>1° de enero</b> tenga un significado especial,
+          que cada primero de cada mes recordemos este momento.
+        </p>
+        <h3>¿Querés ser mi novia? 💖</h3>
+        <p>
+          Cuando nos veamos en persona,
+          prometo hacerte algo mucho más lindo.
+        </p>
+        <p><b>— Nicolás</b></p>
+      `;
+    }
+  }
+</script>
+
+</body>
+</html>
